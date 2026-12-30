@@ -90,7 +90,7 @@ def dandelion(d):
 
 @world
 def whale(d):
-    backdrop('#0f2e32', bands((-9, 46, 'teal', .22), (46, 106, 'lagoon', .4))); day(2.4, 'lagoon', .5); g = rng(8); e = 18 * DEG
+    backdrop('#0f2e32', bands((-9, 46, 'teal', .22), (46, 106, 'lagoon', .4))); day(2.4, 'lagoon', .5); sun((2, 26, 22), 1.3, 'mist', 30); g = rng(8); e = 18 * DEG
     dome(lambda n, th, ph: -.03 + .03 * noise(n * [1, .25, 1], 9, 3), lambda n, th, ph, o: mix('slate', 'ink', .45 + noise(n, 1.8, 3)) * .5, mat=mat(rough=.32, coat=.5, bump=(2, .12)))
     b = cap(420, 9, .95, .3); b = b[(b[:, 0] < .1) & (b[:, 1] < -.25) & (noise(b, 6, 2, 2) > .0)]; scatter(t_ball(6, 9, .3), basis(b), b * (R - .02), g.uniform(.05, .13, (len(b), 1)) * [1, 1, .7], lin('stone'), lin('ivory'), mat(rough=1))
     h = 11.6; n = 420; x, y = np.meshgrid(np.linspace(-90, 90, n), np.r_[np.linspace(-33, 20, 340), np.linspace(21, 400, 80)], indexing='xy'); x, y = x.ravel(), y.ravel(); P = np.stack([x, y, 0 * x], 1)
@@ -108,7 +108,7 @@ def igloo(d):
         return -.16 * (1 - step(0, .10, ed)) - .06 * j + .03 * noise(n, 9, 3) - .02
     dome(rel, lambda n, th, ph, o: mix('dusk', 'white', step(-.17, -.05, o)), n=600, m=1500, mat=mat(rough=.75, sss=.35, sss_r=(.4, .7, 1), bump=(5, .25)))
     e = 32 * DEG; door = hit(120, 137); halo(door + [0, -1.2, 0], 2.6, 'marigold', 1.6); point(door + [0, -1.1, .3], 260, 'marigold', .4)
-    return dict(e=32, w=.0, live=lambda d: balls(lift([o['pts'][0] for o in ops(d, 'gel', m='dot')], 24), [o['size'] * .036 for o in ops(d, 'gel', m='dot')], 'white', mat('white', rough=1, emit=.5), live=True, name='fixed'))
+    return dict(e=32, w=.0, live=lambda d: balls(lift([o['pts'][0] for o in ops(d, 'gel', m='dot')], 24), [o['size'] * .075 for o in ops(d, 'gel', m='dot')], 'white', mat('white', rough=1, emit=.5), live=True, name='fixed'))
 
 @world
 def bridge(d):
@@ -442,10 +442,10 @@ def paper(d):
     M = {}
     def live(d):
         for i, o in enumerate(ops_all(d)):
-            c = o.get('color') or '#3a3836'; r = {'graphite': .055, 'oilpastel': .15}.get(o['kind'], .065); c = c if o['kind'] != 'graphite' else '#3a3836'
+            c = o.get('color') or '#3a3836'; r = {'graphite': .055, 'oilpastel': .15}.get(o['kind'], .065); c = c if o['kind'] != 'graphite' else '#3a3836'; r = .024 if o['kind'] == 'graphite' and np.ptp(o['pts'], 0).max() < 20 else r
             if c not in M: M[c] = mat(c, rough=.5, spec=.4, bump=(9, .2))
-            if o['m'] == 'dot': balls(lift(o['pts'], D0 + .35), .10 if r > .06 else .06, c, M[c], n=8, live=True, name='fixed')
-            elif len(o['pts']) > 1: tubes([lift(o['pts'], D0 + (.35 if d['key'] == 'end' else .0))], r, mat=M[c], live=True, name='fixed')
+            if o['m'] == 'dot': balls(lift(o['pts'], D0 + .47), .10 if r > .06 else .04, c, M[c], n=8, live=True, name='fixed')
+            elif len(o['pts']) > 1: tubes([lift(o['pts'], D0 + (.44 if d['key'] == 'end' and r != .055 else .3 if d['key'] == 'end' else .0))], r, mat=M[c], live=True, name='fixed')
     return dict(e=0, w=0, live=live)
 def ops_all(d): return [o for o in d['ops'] if len(o['pts'])]
 W['line'] = W['end'] = paper
