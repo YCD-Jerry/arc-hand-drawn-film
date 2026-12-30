@@ -3,3 +3,5 @@ film/out/
 *.mp4
 *.png
 node_modules/
+film3d/out/
+__pycache__/

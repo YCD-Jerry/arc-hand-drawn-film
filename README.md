@@ -85,3 +85,7 @@ node render.mjs arc2.js --ppm 8 --times 9.1,13.5         # 指定时刻的全尺
 ## 版权
 
 代码以 MIT 许可发布，见 `LICENSE`。`engine/drawkit.js` 的部分内容改编自 Kevin T. Ngo 的 statechart-art（MIT），见 `engine/LICENSE-kit.txt`。
+
+## 3D 版
+
+同一套编排在 Blender 里重做了一遍，见 [`film3d/`](film3d/README.md)。
